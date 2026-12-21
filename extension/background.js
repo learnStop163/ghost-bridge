@@ -1104,12 +1104,13 @@ async function handleEval(params = {}) {
   const executing = performance.now()
   try {
     return await GhostBridgeRuntime.evaluateScript({
-    sendCommand: chrome.debugger.sendCommand.bind(chrome.debugger),
-    target,
-    code: params.code,
-    awaitPromise: params.awaitPromise !== false,
-    timeoutMs,
-    withTimeout,
+      sendCommand: chrome.debugger.sendCommand.bind(chrome.debugger),
+      target,
+      code: params.code,
+      awaitPromise: params.awaitPromise !== false,
+      userGesture: params.userGesture === true,
+      timeoutMs,
+      withTimeout,
     })
   } finally {
     if (params._timing) params._timing.evaluateMs = performance.now() - executing

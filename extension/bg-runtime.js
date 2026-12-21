@@ -1,9 +1,10 @@
 (function initGhostBridgeRuntime(global) {
-  async function evaluateScript({ sendCommand, target, code, awaitPromise = true, timeoutMs, withTimeout, label = 'eval_script' }) {
+  async function evaluateScript({ sendCommand, target, code, awaitPromise = true, userGesture = false, timeoutMs, withTimeout, label = 'eval_script' }) {
     const command = sendCommand(target, 'Runtime.evaluate', {
       expression: code,
       returnByValue: true,
       awaitPromise,
+      userGesture,
       timeout: timeoutMs,
     })
     const { result, exceptionDetails } = await withTimeout(command, timeoutMs + 1000, label)

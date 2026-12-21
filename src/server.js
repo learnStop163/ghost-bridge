@@ -1030,6 +1030,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           target: TARGET_ARG,
           code: { type: "string", description: "JS 表达式；异步示例：(async()=>await fetch(...).then(r=>r.json()))()" },
           awaitPromise: { type: "boolean", description: "等待 Promise 完成，默认 true" },
+          userGesture: { type: "boolean", default: false, description: "模拟用户手势，默认 false；window.open 等需要时传 true" },
           timeoutMs: { type: "number", description: "Promise 等待上限，默认 10000，最大 30000" },
           maxOutputLength: { type: "number", description: "序列化结果字符上限，默认 8000，最大 50000" },
         },
@@ -1424,6 +1425,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         target: args.target,
         code: args.code,
         awaitPromise: args.awaitPromise !== false,
+        userGesture: args.userGesture === true,
         timeoutMs,
       }, { timeoutMs: timeoutMs + 3000 })
       return { content: [{ type: "text", text: boundedOut(res, args.maxOutputLength) }] }

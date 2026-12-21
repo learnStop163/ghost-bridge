@@ -23,7 +23,22 @@ test('evaluateScript awaits completion and sends a CDP-enforced timeout', async 
   assert.equal(value, 42)
   assert.equal(command.method, 'Runtime.evaluate')
   assert.equal(command.params.awaitPromise, true)
+  assert.equal(command.params.userGesture, false)
   assert.equal(command.params.timeout, 750)
+})
+
+test('evaluateScript passes an explicit user gesture to CDP', async () => {
+  await GhostBridgeRuntime.evaluateScript({
+    sendCommand: async (_target, _method, params) => {
+      assert.equal(params.userGesture, true)
+      return { result: { value: true } }
+    },
+    target: { tabId: 1 },
+    code: 'Boolean(window.open("https://example.com"))',
+    userGesture: true,
+    timeoutMs: 750,
+    withTimeout: passthroughTimeout,
+  })
 })
 
 test('evaluateScript surfaces page exceptions', async () => {

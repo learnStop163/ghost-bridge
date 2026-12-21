@@ -179,6 +179,29 @@ For API calls that need the page's login state, prefer `page_request`. If custom
 })()
 ```
 
+`eval_script` supports an optional `userGesture` boolean (default `false`). Set it to
+`true` for operations such as opening a new tab that need user activation:
+
+```json
+{
+  "target": "app",
+  "userGesture": true,
+  "code": "Boolean(window.open('https://example.com', '_blank'))"
+}
+```
+
+Bind `app` first or omit `target` to use the current target. Return a boolean instead
+of the window object because results are serialized by value. Use `list_tabs` to
+find the new tab ID, then `bind_tab` to operate it; existing bindings still point
+to their original tabs.
+
+This flag asks CDP to treat the evaluation as user-initiated. It adds no extension
+permissions, but can affect other APIs that depend on user activation. Activation
+can expire or be consumed; `awaitPromise` does not keep it available indefinitely.
+Browser policies and sandbox restrictions still apply. Omit the flag or pass
+`false` to preserve the default evaluation behavior. Upgrade both the MCP server
+and the extension to 1.2.4 or later, and reload the extension after updating it.
+
 Notes:
 
 - Use `bind_tab` when a workflow spans multiple pages. For example, bind a checklist page as `cases` and a business page as `app`, then call tools with `target: "cases"` or `target: "app"`.
