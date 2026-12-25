@@ -1,0 +1,50 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "bed9cf9ddba8167c655e21aff6176a3d93125ecd",
+  "prompts": {
+    "018ee491e6137aa4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2963f-9f2c-7f90-835c-562dd7e2fb6d",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "jiuban",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 23,
+      "overriden_lines": 0,
+      "messages_url": "https://tripartite-bff.tsign.cn/cas/8ee5f046132767ae1b7b6bb0bfadf5662f69b7dc0eb2bd11d059252be3598b4a"
+    },
+    "473fe3f5a7fe4111": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a083f7-1bb9-7fd2-91bb-8709e3aded49",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "jiuban",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 318,
+      "overriden_lines": 2,
+      "messages_url": "https://tripartite-bff.tsign.cn/cas/e46f7c0742d2aca6d4cdb27acd66e823b10a8944db229d46c9b429f8ae9a85fc"
+    },
+    "d8d4a7107effb11f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6699010a-38e3-4220-bd52-85bd64e41733",
+        "model": "glm-5.3"
+      },
+      "human_author": "jiuban",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 157,
+      "overriden_lines": 0,
+      "messages_url": "https://tripartite-bff.tsign.cn/cas/4b881ab76f1f1b771be8ec500e37def0276dc46b00b751427dfaaf1d065ee22a"
+    }
+  }
+}
