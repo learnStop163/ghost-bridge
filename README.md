@@ -65,10 +65,9 @@ args = ["/absolute/path/to/global/node_modules/ghost-bridge/dist/server.js"]
 
 1. Open `chrome://extensions`
 2. Enable Developer mode
-3. Click `Load unpacked`
-4. Select `~/.ghost-bridge/extension`
+3. Drag the `extension` folder into that page (or click `Load unpacked` and select `~/.ghost-bridge/extension`)
 
-You can also run:
+`ghost-bridge init` opens `~/.ghost-bridge` in your file manager with `extension` selected, ready to drag (on Linux the folder is opened without a selection). To open it again later:
 
 ```bash
 ghost-bridge extension --open
